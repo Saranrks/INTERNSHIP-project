@@ -1,0 +1,102 @@
+/* Container styling */
+.add-food-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 25px 30px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header and back button */
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.form-header h2 {
+  font-size: 1.8rem;
+  color: #333;
+  margin: 0;
+}
+
+.back-btn {
+  background-color: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #666;
+  transition: color 0.3s ease;
+}
+
+.back-btn:hover {
+  color: #d9534f; /* Bootstrap danger red */
+}
+
+/* Form styles */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #444;
+  margin-top: 15px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="file"],
+textarea {
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1.8px solid #ccc;
+  border-radius: 6px;
+  transition: border-color 0.3s ease;
+  font-family: inherit;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="file"]:focus,
+textarea:focus {
+  border-color: #d9534f; /* Bootstrap danger red */
+  outline: none;
+}
+
+/* Textarea height */
+textarea {
+  resize: vertical;
+}
+
+/* Submit button */
+.submit-btn {
+  margin-top: 25px;
+  padding: 12px 20px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background-color: #d9534f;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-family: inherit;
+}
+
+.submit-btn:hover {
+  background-color: #c9302c;
+}
+
+/* Responsive for smaller devices */
+@media (max-width: 640px) {
+  .add-food-container {
+    margin: 20px 15px;
+    padding: 20px 15px;
+  }
+}

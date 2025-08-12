@@ -1,0 +1,63 @@
+/* Generic card styling (previously .pet-card) */
+.item-card {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Smooth hover zoom & glow */
+.item-card:hover {
+  transform: scale(1.05) rotate(1deg);
+  box-shadow: 0 8px 30px rgba(242, 95, 92, 0.4);
+}
+
+/* Image styling */
+.fixed-img {
+  height: 220px;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* Slight image zoom on hover */
+.item-card:hover .fixed-img {
+  transform: scale(1.1);
+}
+
+/* Content inside card */
+.card-content {
+  padding: 15px;
+  text-align: center;
+}
+
+.card-title {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.card-desc {
+  font-size: 1rem;
+  color: #666;
+}
+
+/* Dynamic fade-in animation when cards load */
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.item-card {
+  animation: fadeSlideIn 0.8s ease forwards;
+}

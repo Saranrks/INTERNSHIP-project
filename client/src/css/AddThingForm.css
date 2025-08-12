@@ -1,0 +1,98 @@
+/* Container styling */
+.thing-form-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px 25px;
+  background-color: #fafafa;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Heading and back button container */
+.thing-form-container h2 {
+  margin-bottom: 10px;
+  color: #333;
+  font-weight: 700;
+  font-size: 1.8rem;
+}
+
+.back-btn {
+  background: transparent;
+  border: none;
+  color: #555;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin-bottom: 20px;
+  padding: 0;
+  transition: color 0.3s ease;
+}
+
+.back-btn:hover {
+  color: #d9534f;
+}
+
+/* Form styles */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="file"],
+textarea {
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1.8px solid #ccc;
+  border-radius: 6px;
+  font-family: inherit;
+  transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="file"]:focus,
+textarea:focus {
+  border-color: #d9534f;
+  outline: none;
+}
+
+/* Textarea resizing */
+textarea {
+  resize: vertical;
+}
+
+/* Submit button */
+.submit-btn {
+  margin-top: 25px;
+  background-color: #d9534f;
+  color: white;
+  font-weight: 700;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 7px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-family: inherit;
+}
+
+.submit-btn:hover {
+  background-color: #c9302c;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .thing-form-container {
+    margin: 20px 15px;
+    padding: 25px 15px;
+  }
+}

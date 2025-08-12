@@ -1,0 +1,141 @@
+/* ====== General Page Container ====== */
+.about-page {
+  background: #fafafa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ====== Hero Section ====== */
+.aboutimg {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  overflow: hidden;
+}
+
+.about-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.abouttitle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+}
+
+.abouttitle h3 {
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.abouttitle h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.pulse-btn {
+  background: #ff5722;
+  border: none;
+  padding: 12px 28px;
+  font-size: 1rem;
+  border-radius: 25px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 87, 34, 0.7); }
+  70% { box-shadow: 0 0 0 20px rgba(255, 87, 34, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 87, 34, 0); }
+}
+
+/* ====== Mission Section ====== */
+.zoom-in {
+  animation: zoomIn 1s ease-in-out;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Accordion Styling */
+.accordion-button {
+  font-weight: 500;
+}
+
+/* ====== Values Section ====== */
+.fade-in {
+  animation: fadeIn 1.2s ease forwards;
+  opacity: 0;
+}
+
+.fade-in.delay-1 { animation-delay: 0.3s; }
+.fade-in.delay-2 { animation-delay: 0.6s; }
+.fade-in.delay-3 { animation-delay: 0.9s; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ====== Team Section ====== */
+.hover-zoom img {
+  border-radius: 15px;
+  transition: transform 0.4s ease;
+}
+
+.hover-zoom:hover img {
+  transform: scale(1.05);
+}
+
+/* ====== Carousel ====== */
+.carousel-item video,
+.carousel-item img {
+  height: 380px !important; /* reduced height */
+  object-fit: cover;
+}
+
+/* ====== Info Section ====== */
+.slide-left {
+  animation: slideLeft 1s ease;
+}
+
+.slide-right {
+  animation: slideRight 1s ease;
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.centertag1 h3 span,
+.centertag2 h2 {
+  color: #ff5722;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .abouttitle h1 {
+    font-size: 1.8rem;
+  }
+  .abouttitle h3 {
+    font-size: 1.2rem;
+  }
+  .carousel-item video,
+  .carousel-item img {
+    height: 250px !important;
+  }
+}

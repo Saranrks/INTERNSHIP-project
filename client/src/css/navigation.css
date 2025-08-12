@@ -1,0 +1,66 @@
+.navibar {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: bold;
+    color: black;
+    background-color: #ffffff;
+    padding: 10px 20px;
+    transition: background-color 0.4s ease-in-out;
+}
+
+/* Navbar hover background */
+.navibar:hover {
+    background-color: #f9f9f9;
+}
+
+/* Common link styles */
+.navibar .nav-link,
+.navibar .dropdown-toggle,
+.navbar-brand {
+    position: relative;
+    color: black;
+    transition: color 0.3s ease, transform 0.3s ease;
+    text-decoration: none;
+}
+
+/* Underline animation */
+.navibar .nav-link::after,
+.navibar .dropdown-toggle::after,
+.navbar-brand::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #f25f5c;
+    transition: width 0.3s ease-in-out;
+}
+
+/* Hover effects */
+.navibar .nav-link:hover,
+.navibar .dropdown-toggle:hover,
+.navbar-brand:hover {
+    color: #f25f5c !important;
+    transform: scale(1.05);
+}
+
+.navibar .nav-link:hover::after,
+.navibar .dropdown-toggle:hover::after,
+.navbar-brand:hover::after {
+    width: 100%;
+}
+
+/* Dropdown item hover */
+.dropdown-item {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dropdown-item:hover {
+    background-color: #f25f5c !important;
+    color: white !important;
+    transform: translateX(5px);
+}
