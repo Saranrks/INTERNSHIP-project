@@ -58,12 +58,12 @@ const AdminDashboard = () => {
           >
             + Add Food
           </Button>
-          <Button
+          {/* <Button
             variant="secondary"
             onClick={() => navigate('/admin-approval')}
           >
             Approval
-          </Button>
+          </Button> */}
         </div>
       </div>
 

@@ -1,12 +1,27 @@
-// src/ProtectedRoute.js
 import React from 'react';
 import { Navigate } from 'react-router-dom';
+import { jwtDecode } from 'jwt-decode'; // ✅ Fix: named import
 
 const ProtectedRoute = ({ children }) => {
-  const isAuthenticated = !!localStorage.getItem('token');
-  console.log('Token:', localStorage.getItem('token'));
+  const token = localStorage.getItem('token');
 
-  return isAuthenticated ? children : <Navigate to="/login" replace />;
+  if (!token) return <Navigate to="/login" replace />;
+
+  try {
+    const decoded = jwtDecode(token); // ✅ Fix: use named function
+    const isExpired = decoded.exp * 1000 < Date.now();
+
+    if (isExpired) {
+      localStorage.removeItem('token');
+      return <Navigate to="/login" replace />;
+    }
+  } catch (err) {
+    console.error('Invalid token:', err);
+    localStorage.removeItem('token');
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
 };
 
 export default ProtectedRoute;

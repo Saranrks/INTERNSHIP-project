@@ -1,4 +1,3 @@
-// server.js
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -8,29 +7,13 @@ const jwt = require('jsonwebtoken');
 
 dotenv.config();
 
-// Routes
-const authRoutes = require('./routes/auth');
-const petRoutes = require('./routes/petRoutes');
-const foodRoutes = require('./routes/food');
-const thingRoutes = require('./routes/things');
-const User = require('./models/User');
-const productRoutes = require('./routes/products');
-
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Middleware
-app.use(cors());
-app.use(express.json());
-app.use('/api', productRoutes);
+// ===== Models =====
+const User = require('./models/User');
 
-
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
-app.use('/things', express.static(path.join(__dirname, 'uploads/things')));
-
-
-
-// Inline Models
+// ===== Inline Schemas & Models =====
 const contactSchema = new mongoose.Schema({
   name: { type: String, required: true },
   email: { type: String, required: true },
@@ -49,23 +32,44 @@ const paymentSchema = new mongoose.Schema({
 });
 const Payment = mongoose.model('Payment', paymentSchema);
 
-// Routes
+// ===== Middleware =====
+app.use(cors());
+app.use(express.json());
+
+// ===== Static Files =====
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.use('/things', express.static(path.join(__dirname, 'uploads/things')));
+const res = await axios.post('http://localhost:5000/api/auth/login', form);
+
+
+// ===== Route Imports =====
+const authRoutes = require('./routes/auth');
+const petRoutes = require('./routes/petRoutes');
+const foodRoutes = require('./routes/food');
+const thingRoutes = require('./routes/things');
+const productRoutes = require('./routes/products');
+const cartRoutes = require('./routes/cart'); // ✅ USE cart route from file
+
+// ===== Route Usage =====
 app.use('/api/auth', authRoutes);
 app.use('/api/pets', petRoutes);
 app.use('/api/foods', foodRoutes);
 app.use('/api/things', thingRoutes);
+app.use('/api', productRoutes);
+app.use('/api/cart', cartRoutes); // ✅ /api/cart/:userId is now handled in routes/cart.js
 
-// Default Test Route
+// ===== Test Route =====
 app.get('/', (req, res) => {
   res.send('API running...');
 });
 
-// Contact Form Route
+// ===== Contact Form Route =====
 app.post('/api/contact', async (req, res) => {
   const { name, email, message } = req.body;
   if (!name || !email || !message) {
     return res.status(400).json({ error: 'All fields are required.' });
   }
+
   try {
     const contact = new Contact({ name, email, message });
     await contact.save();
@@ -75,9 +79,10 @@ app.post('/api/contact', async (req, res) => {
   }
 });
 
-// Payment Route
+// ===== Payment Route =====
 app.post('/api/payment', async (req, res) => {
   const { name, cardNumber, expiry, cvv, amount } = req.body;
+
   try {
     const payment = new Payment({ name, cardNumber, expiry, cvv, amount });
     await payment.save();
@@ -87,12 +92,13 @@ app.post('/api/payment', async (req, res) => {
   }
 });
 
-// JWT Auth Middleware
+// ===== JWT Auth Middleware =====
 const auth = (req, res, next) => {
   const header = req.headers['authorization'];
   if (!header || !header.startsWith('Bearer ')) {
     return res.status(401).json({ error: 'No token provided' });
   }
+
   try {
     const token = header.split(' ')[1];
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
@@ -103,7 +109,7 @@ const auth = (req, res, next) => {
   }
 };
 
-// Protected Profile Route
+// ===== Protected Profile Route =====
 app.get('/api/profile', auth, async (req, res) => {
   try {
     const user = await User.findById(req.user.id).select('-password');
@@ -114,7 +120,7 @@ app.get('/api/profile', auth, async (req, res) => {
   }
 });
 
-// MongoDB Connection
+// ===== MongoDB Connection =====
 mongoose.connect(process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/petshop', {
   useNewUrlParser: true,
   useUnifiedTopology: true,
@@ -124,7 +130,7 @@ mongoose.connect(process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/petshop', {
   console.error(`❌ MongoDB connection error:`, err);
 });
 
-// Start Server
+// ===== Start Server =====
 app.listen(PORT, () => {
   console.log(`🚀 Server running at http://localhost:${PORT}`);
 });

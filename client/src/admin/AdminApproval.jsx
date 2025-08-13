@@ -1,18 +1,23 @@
 import React, { useEffect, useState } from 'react';
-import { Container, Card, Row, Col, Button, Image } from 'react-bootstrap';
+import { Container, Card, Row, Col, Button, Image, Alert, Spinner } from 'react-bootstrap';
 import axios from 'axios';
 
 const AdminApproval = () => {
   const [pendingProducts, setPendingProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [successMsg, setSuccessMsg] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [approvingId, setApprovingId] = useState(null); // To disable button during approval
 
   const fetchPendingProducts = async () => {
+    setLoading(true);
     try {
       const res = await axios.get('http://localhost:5000/api/admin/pending-products');
       setPendingProducts(res.data);
-      setLoading(false);
     } catch (error) {
       console.error('Error fetching pending products:', error);
+      setErrorMsg('Failed to load pending products.');
+    } finally {
       setLoading(false);
     }
   };
@@ -23,20 +28,32 @@ const AdminApproval = () => {
 
   const approveProduct = async (id) => {
     try {
+      setApprovingId(id);
       await axios.put(`http://localhost:5000/api/admin/approve-product/${id}`);
-      // Refresh the pending list after approval
+      setSuccessMsg('Product approved successfully.');
+      setErrorMsg('');
       fetchPendingProducts();
     } catch (error) {
       console.error('Error approving product:', error);
+      setErrorMsg('Failed to approve product.');
+    } finally {
+      setApprovingId(null);
     }
   };
-
-  if (loading) return <p>Loading...</p>;
 
   return (
     <Container className="my-4">
       <h2 className="text-center mb-4">Admin Product Approval</h2>
-      {pendingProducts.length === 0 ? (
+
+      {successMsg && <Alert variant="success">{successMsg}</Alert>}
+      {errorMsg && <Alert variant="danger">{errorMsg}</Alert>}
+
+      {loading ? (
+        <div className="text-center">
+          <Spinner animation="border" variant="primary" />
+          <p>Loading products...</p>
+        </div>
+      ) : pendingProducts.length === 0 ? (
         <p className="text-center text-success">No pending products for approval.</p>
       ) : (
         <Row className="g-4">
@@ -54,8 +71,12 @@ const AdminApproval = () => {
                 <Card.Body className="d-flex flex-column text-center">
                   <Card.Title>{item.name}</Card.Title>
                   <Card.Text className="mb-2">₹{item.price}</Card.Text>
-                  <Button variant="primary" onClick={() => approveProduct(item._id)}>
-                    Approve
+                  <Button
+                    variant="primary"
+                    onClick={() => approveProduct(item._id)}
+                    disabled={approvingId === item._id}
+                  >
+                    {approvingId === item._id ? 'Approving...' : 'Approve'}
                   </Button>
                 </Card.Body>
               </Card>

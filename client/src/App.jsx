@@ -39,6 +39,8 @@ function App() {
          <Route path="/add-things" element={<AddThingForm />} />
          <Route path="/admin-approval" element={<AdminApproval />} />
          <Route path="/profile" element={<Profile/>} />
+         <Route path="/productedroutes" element={<ProtectedRoute/>} />
+         
 
         {/* Protected Routes */}
         <Route path="/pet" element={

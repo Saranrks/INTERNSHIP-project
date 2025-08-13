@@ -5,6 +5,7 @@ const User = require('../models/User');
 
 const router = express.Router();
 
+
 // Register route
 router.post('/register', async (req, res) => {
   try {

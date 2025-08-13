@@ -18,8 +18,11 @@ const Login = () => {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
       newErrors.email = 'Invalid email format';
     }
-    if (!/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?#&]).{6,}$/.test(form.password)) {
-      newErrors.password = 'Password must contain uppercase, lowercase, number, special char (min 6 chars)';
+    if (
+      !/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?#&]).{6,}$/.test(form.password)
+    ) {
+      newErrors.password =
+        'Password must contain uppercase, lowercase, number, special char (min 6 chars)';
     }
 
     setErrors(newErrors);
@@ -32,26 +35,34 @@ const Login = () => {
     if (!validateForm()) return;
 
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/login', form);
-      console.log(res.data); 
+      const res = await axios.post(
+        'http://localhost:5000/api/auth/login',
+        form
+      );
+      console.log('Login response:', res.data);
 
-      const { token, role } = res.data;
+      const { token, role, userId } = res.data;
+
       if (!token) {
-        alert("No token returned from server");
+        alert('No token returned from server');
         return;
       }
 
+      // Store auth info
       localStorage.setItem('token', token);
       localStorage.setItem('role', role);
+      localStorage.setItem('userId', userId);
 
-      alert(res.data.message);
+      alert(res.data.message || 'Login successful');
 
+      // Redirect based on role
       if (role === 'Admin') {
         navigate('/admin-dashboard');
       } else {
         navigate('/');
       }
     } catch (err) {
+      console.error(err);
       alert(err.response?.data?.error || 'Login failed');
     }
   };
